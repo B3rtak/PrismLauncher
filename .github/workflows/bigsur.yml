@@ -37,7 +37,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          (brew list ninja || brew install ninja) &
+          brew install ninja pkgconf &
           (pip install -q aqtinstall && aqt install-qt mac desktop "$QT_VERSION" clang_64 -m qtimageformats qtnetworkauth -O "$RUNNER_TEMP/Qt") &
           wait
           echo "Qt6_DIR=$RUNNER_TEMP/Qt/$QT_VERSION/macos" >> "$GITHUB_ENV"
@@ -56,6 +56,7 @@ jobs:
             -DCMAKE_C_FLAGS="-march=haswell" \
             -DCMAKE_CXX_FLAGS="-march=haswell -Werror=unguarded-availability-new" \
             -DCMAKE_OBJCXX_FLAGS="-march=haswell -Werror=unguarded-availability-new" \
+            -DECM_DIR="$PWD/build/vcpkg_installed/arm64-osx/share/ECM" \
             -DENABLE_LTO=ON \
             -DLauncher_ENABLE_JAVA_DOWNLOADER=ON \
             -DLauncher_BUILD_PLATFORM=unofficial-bigsur \

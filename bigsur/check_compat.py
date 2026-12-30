@@ -43,6 +43,8 @@ for r in roots:
         if not os.path.islink(p) and open(p, "rb").read(4) in MAGIC and ARCH in run("lipo", "-archs", p):
             files.append(p)
 
+# symbols from libraries shipped alongside are not the system's business
+bundled = {os.path.basename(p).split(".")[0] for p in files}
 bad = 0
 for p in sorted(files):
     problems = []
@@ -61,7 +63,7 @@ for p in sorted(files):
         if not m or m.group(1):
             continue
         sym, src = m.group(2), m.group(3)
-        if src.startswith(("Qt", "Sparkle")) or sym in known:
+        if src.split(".")[0] in bundled or sym in known:
             continue
         problems.append(f"missing symbol {sym} ({src})")
     print(("FAIL " if problems else "ok   ") + f"{minos:6} {os.path.basename(p)}")
