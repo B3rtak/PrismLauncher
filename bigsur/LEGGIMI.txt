@@ -1,0 +1,19 @@
+PRISM LAUNCHER PER BIG SUR (build non ufficiale, basata sulla 11.1.1)
+Per Mac Intel dal 2013 in poi. Non è affiliata al progetto Prism Launcher.
+
+INSTALLAZIONE
+1. Estrai lo zip.
+2. Tasto destro su "Installa.command" > Apri > Apri. Serve internet.
+3. In Applicazioni: tasto destro su "Prism Launcher" > Apri > Apri (solo la prima volta).
+4. Accedi con il tuo account Microsoft e avvia "Minecraft 26.4 Ottimizzato" o "Minecraft 26.3 Ottimizzato".
+   Al primo avvio scarica il gioco e Java 25: ci vuole un po'.
+
+CONSIGLI PER 4 GB DI RAM
+- Chiudi browser e altre app prima di giocare: è la cosa che conta di più.
+- Non alzare la memoria oltre 1536 MB: il Mac userebbe il disco e andrebbe più lento.
+- Tieni il caricabatterie collegato.
+- Se va bene, alza la distanza di rendering da 5 a 6-8. Se scatta, scendi a 4.
+- Lascia "Graphics API" su OpenGL.
+
+Gli aggiornamenti automatici sono spenti: le versioni ufficiali nuove non partono su Big Sur.
+Sorgenti (GPL-3.0): https://github.com/B3rtak/PrismLauncher/tree/bigsur

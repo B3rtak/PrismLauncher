@@ -9,12 +9,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: bigsur
+  group: bigsur-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15 # Apple Silicon host, cross-compiling for Intel
     timeout-minutes: 120
     env:
       MACOSX_DEPLOYMENT_TARGET: "11.0"
@@ -41,7 +41,7 @@ jobs:
           (pip install -q aqtinstall && aqt install-qt mac desktop "$QT_VERSION" clang_64 -m qtimageformats qtnetworkauth -O "$RUNNER_TEMP/Qt") &
           wait
           echo "Qt6_DIR=$RUNNER_TEMP/Qt/$QT_VERSION/macos" >> "$GITHUB_ENV"
-          echo "JAVA_HOME=${JAVA_HOME_17_X64:-$(/usr/libexec/java_home -v 17)}" >> "$GITHUB_ENV"
+          echo "JAVA_HOME=${JAVA_HOME_17_arm64:-$(/usr/libexec/java_home -v 17)}" >> "$GITHUB_ENV"
           test -d "$RUNNER_TEMP/Qt/$QT_VERSION/macos/lib/QtNetworkAuth.framework"
 
       - name: Configure
@@ -77,17 +77,20 @@ jobs:
           codesign --sign - --deep --force --options runtime \
             --entitlements program_info/AdhocSignedApp.entitlements "out/Prism Launcher.app"
           codesign --verify --deep --strict --verbose=2 "out/Prism Launcher.app"
-          ditto -c -k --keepParent "out/Prism Launcher.app" PrismLauncher-BigSur-Intel.zip
-          du -sh "out/Prism Launcher.app"
+          mkdir Prism-BigSur
+          mv "out/Prism Launcher.app" Prism-BigSur/
+          cp -R bigsur/Istanze bigsur/Installa.command bigsur/LEGGIMI.txt Prism-BigSur/
+          ditto -c -k --keepParent Prism-BigSur Prism-BigSur.zip
+          du -sh Prism-BigSur Prism-BigSur.zip
 
       - name: Upload app
         uses: actions/upload-artifact@v4
         with:
-          name: PrismLauncher-BigSur-Intel
-          path: PrismLauncher-BigSur-Intel.zip
+          name: Prism-BigSur
+          path: Prism-BigSur.zip
 
       - name: Check against the macOS 11.3 SDK
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/phracker/MacOSX-SDKs "$RUNNER_TEMP/sdks"
           git -C "$RUNNER_TEMP/sdks" sparse-checkout set MacOSX11.3.sdk
-          python3 bigsur/check_compat.py "$RUNNER_TEMP/sdks/MacOSX11.3.sdk" "out/Prism Launcher.app"
+          python3 bigsur/check_compat.py "$RUNNER_TEMP/sdks/MacOSX11.3.sdk" "Prism-BigSur/Prism Launcher.app"
