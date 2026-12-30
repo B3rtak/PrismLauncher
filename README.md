@@ -1,7 +1,7 @@
 > [!IMPORTANT]
 > **Unofficial build for Intel Macs on macOS 11 (Big Sur).** This branch is not Prism Launcher's official release and is not endorsed by or affiliated with the
 > [Prism Launcher project](https://prismlauncher.org). The launcher source is unmodified 11.1.1: only the build setup differs (Qt 6.7.3, macOS 11 target,
-> Intel only, LTO, auto-updater off). Please do not report problems with this build upstream.
+> Intel Haswell (2013) or newer only, LTO, auto-updater off). Please do not report problems with this build upstream.
 
 <p align="center">
 <picture>

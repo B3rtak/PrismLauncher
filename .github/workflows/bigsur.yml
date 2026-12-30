@@ -53,9 +53,9 @@ jobs:
             -DCMAKE_INSTALL_PREFIX="$PWD/install" \
             -DCMAKE_OSX_ARCHITECTURES=x86_64 \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 \
-            -DCMAKE_C_FLAGS="-mtune=haswell" \
-            -DCMAKE_CXX_FLAGS="-mtune=haswell -Werror=unguarded-availability-new" \
-            -DCMAKE_OBJCXX_FLAGS="-mtune=haswell -Werror=unguarded-availability-new" \
+            -DCMAKE_C_FLAGS="-march=haswell" \
+            -DCMAKE_CXX_FLAGS="-march=haswell -Werror=unguarded-availability-new" \
+            -DCMAKE_OBJCXX_FLAGS="-march=haswell -Werror=unguarded-availability-new" \
             -DENABLE_LTO=ON \
             -DLauncher_ENABLE_JAVA_DOWNLOADER=ON \
             -DLauncher_BUILD_PLATFORM=unofficial-bigsur \
